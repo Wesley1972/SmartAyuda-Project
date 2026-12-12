@@ -26,5 +26,7 @@ urlpatterns = [
     path('api/ping/', views.api_ping, name='api_ping'),
     path('', views.landing_page, name='landing_page'),
     path('user_portal.html', views.user_portal, name='user_portal'),
+    path('landing.html', views.landing_page, name='landing_html'),
+    path('user_portal.html', views.user_portal_view, name='user_portal_html'),
 ]
 
