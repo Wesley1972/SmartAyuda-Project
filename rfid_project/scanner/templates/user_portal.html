@@ -3,230 +3,891 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartAyuda - System Login</title>
+    <title>SmartAyuda — Disaster Relief Public Record System</title>
 
     <style>
-        /* Base Styles */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --slate: #475569;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --success-border: #86efac;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fca5a5;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
             margin: 0;
-            padding: 40px 20px;
-            color: #333;
+            min-height: 100vh;
+            color: var(--navy);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.10), transparent 36%),
+                radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.09), transparent 38%);
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Centered smaller container specifically for the login portal */
-        .login-container {
-            max-width: 600px;
-            margin: 80px auto;
-            background: white;
-            padding: 40px;
+        /* --- Top Navigation Bar --- */
+        .topbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--navy);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+            flex-shrink: 0;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #007bff;
-            padding-bottom: 15px;
-        }
-
-        .header h1 {
-            color: #007bff;
-            font-size: 2.5em;
-            margin: 0 0 10px 0;
-        }
-
-        .header p {
-            color: #666;
+        .brand-text h1 {
+            font-size: 1.25rem;
             margin: 0;
-            font-size: 1.1em;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-text span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .system-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .system-pill-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+        }
+
+        /* --- Main Two-Column Layout --- */
+        .main-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 36px 24px 48px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* --- Left Column: About SmartAyuda --- */
+        .info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin: 0;
+            color: var(--navy);
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-desc {
+            font-size: 1.03rem;
+            line-height: 1.65;
+            color: var(--slate);
+            margin: 0;
+            max-width: 540px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-icon.emerald {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .feature-icon.amber {
+            background: #fffbeb;
+            color: #d97706;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 4px 0;
+            font-size: 0.98rem;
+            color: var(--navy);
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 0.89rem;
+            line-height: 1.5;
+            color: var(--slate);
+        }
+
+        .how-it-works {
+            background: var(--navy);
+            color: #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+        }
+
+        .how-it-works h4 {
+            margin: 0 0 12px 0;
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #93c5fd;
+        }
+
+        .steps-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .step-item {
+            font-size: 0.84rem;
+            line-height: 1.45;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.25);
+            color: #93c5fd;
+            font-weight: 700;
+            font-size: 0.76rem;
+            margin-bottom: 6px;
+        }
+
+        .step-item strong {
+            display: block;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        /* --- Right Column: Login & Scanner Card --- */
+        .login-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .card-accent {
+            height: 5px;
+            background: linear-gradient(90deg, #2563eb, #0ea5e9, #10b981);
+        }
+
+        .login-body {
+            padding: 32px 30px;
+        }
+
+        .portal-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .portal-header h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.45rem;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+        }
+
+        .portal-header p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--muted);
         }
 
         /* --- Scanner Banner Styles --- */
         .scanner-banner {
-            background-color: #f8f9fa;
-            border: 2px dashed #007bff;
-            border-radius: 8px;
-            padding: 40px 20px;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 2px dashed #93c5fd;
+            border-radius: var(--radius-md);
+            padding: 30px 20px;
             text-align: center;
-            margin-bottom: 15px;
             transition: all 0.3s ease;
+            position: relative;
         }
 
         .scanner-banner.linked {
-            border: 2px solid #28a745;
-            background-color: #d4edda;
+            border: 2px solid var(--success);
+            background: var(--success-bg);
         }
 
         .scanner-banner.unlinked {
-            border: 2px solid #dc3545;
-            background-color: #f8d7da;
+            border: 2px solid var(--danger);
+            background: var(--danger-bg);
         }
 
-        .scanner-title {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #333;
-            margin: 0 0 15px 0;
+        .scanner-visual {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .scanner-visual::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(37, 99, 235, 0.35);
+            animation: ripple 1.8s infinite ease-out;
+        }
+
+        .scanner-banner.linked .scanner-visual {
+            background: #dcfce7;
+            color: var(--success);
+        }
+
+        .scanner-banner.linked .scanner-visual::after {
+            border-color: rgba(22, 163, 74, 0.45);
+            animation: none;
+        }
+
+        .scanner-banner.unlinked .scanner-visual {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .scanner-banner.unlinked .scanner-visual::after {
+            border-color: rgba(220, 38, 38, 0.45);
+            animation: none;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.85;
+            }
+            100% {
+                transform: scale(1.32);
+                opacity: 0;
+            }
+        }
+
+        .scanner-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         .scanner-details {
-            font-size: 1.1em;
-            color: #555;
+            font-size: 0.94rem;
+            color: var(--slate);
             margin: 0;
+            line-height: 1.5;
         }
 
         .status-dot {
             display: inline-block;
-            width: 14px;
-            height: 14px;
-            background-color: #007bff;
+            width: 11px;
+            height: 11px;
+            background-color: var(--primary);
             border-radius: 50%;
-            margin-right: 12px;
             animation: pulse 1.5s infinite;
+            flex-shrink: 0;
         }
 
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
-            70% { box-shadow: 0 0 0 12px rgba(0, 123, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
         }
 
-        /* Manual Input Area */
+        /* --- Divider --- */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0 20px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* --- Manual Input Area --- */
         .manual-input-area {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
+            text-align: left;
         }
 
-        .manual-input-area p {
-            color: #666;
-            margin-bottom: 15px;
-            font-size: 0.95em;
+        .manual-input-area label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--navy-light);
+            margin-bottom: 6px;
+        }
+
+        .manual-hint {
+            color: var(--muted);
+            margin: 0 0 12px 0;
+            font-size: 0.86rem;
         }
 
         .input-group {
             display: flex;
             gap: 10px;
-            justify-content: center;
+        }
+
+        .input-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        .input-wrapper svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
         }
 
         .input-group input {
-            flex: 1;
-            padding: 12px 15px;
-            font-size: 1em;
-            border: 2px solid #ccc;
-            border-radius: 5px;
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+            font-size: 0.96rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-sm);
             outline: none;
-            transition: border-color 0.3s;
-            max-width: 300px;
+            color: var(--navy);
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .input-group input:focus {
-            border-color: #007bff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
         }
 
         .input-group button {
-            background: #007bff;
-            color: white;
-            padding: 0 20px;
-            font-size: 1em;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0 22px;
+            font-size: 0.95rem;
             border: none;
-            border-radius: 5px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
         }
 
         .input-group button:hover {
-            background: #0056b3;
+            background: var(--primary-dark);
         }
 
-        /* Testing Buttons */
+        .input-group button:active {
+            transform: scale(0.98);
+        }
+
+        .input-feedback {
+            margin: 8px 0 0 0;
+            font-size: 0.83rem;
+            color: var(--danger);
+            min-height: 1.1em;
+        }
+
+        /* --- Portal Role Info Footer --- */
+        .role-notes {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .role-chip {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            color: var(--slate);
+            line-height: 1.4;
+        }
+
+        .role-chip strong {
+            display: block;
+            color: var(--navy);
+            font-size: 0.82rem;
+            margin-bottom: 2px;
+        }
+
+        /* --- Dev Testing Buttons (Uncomment HTML below when needed) --- */
         .dev-buttons {
             text-align: center;
-            margin-top: 40px;
-            border-top: 1px solid #eee;
-            padding-top: 20px;
+            margin-top: 22px;
+            border-top: 1px dashed var(--border);
+            padding-top: 16px;
         }
 
         .dev-buttons p {
-            color: #888;
-            font-size: 0.9em;
-            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin: 0 0 10px 0;
+            font-weight: 600;
         }
 
         .dev-buttons button {
-            padding: 8px 15px;
-            margin: 0 5px;
+            padding: 7px 12px;
+            margin: 3px;
             cursor: pointer;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            background: #eee;
-            font-size: 0.9em;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+            color: var(--navy-light);
+            font-size: 0.82rem;
+            font-weight: 500;
             transition: background 0.2s;
         }
 
         .dev-buttons button:hover {
-            background: #ddd;
+            background: #e2e8f0;
+        }
+
+        /* --- Page Footer --- */
+        .page-footer {
+            text-align: center;
+            padding: 16px 24px 24px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 920px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+                padding-top: 24px;
+                gap: 28px;
+            }
+
+            /* Put the login/scanner card first on mobile for quick field access */
+            .login-container {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .topbar-inner {
+                padding: 12px 16px;
+            }
+
+            .system-pill {
+                display: none;
+            }
+
+            .login-body {
+                padding: 24px 18px;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .input-group button {
+                padding: 12px;
+            }
+
+            .steps-row,
+            .role-notes {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="login-container">
-        <div class="header">
-            <h1>SmartAyuda</h1>
-            <p>Disaster Relief Public Record System</p>
-        </div>
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>SmartAyuda</h1>
+                    <span>Disaster Relief Public Record System</span>
+                </div>
+            </div>
 
-        <!-- --- Scanner Status Banner --- -->
-        <div class="scanner-banner" id="scanner-banner">
-            <h3 class="scanner-title" id="scanner-title">
-                <span class="status-dot" id="status-dot"></span> Waiting for Card Scan...
-            </h3>
-            <p class="scanner-details" id="scanner-details">Tap your RFID card to log in automatically.</p>
-        </div>
-
-        <!-- --- Manual Name Input Area --- -->
-        <div class="manual-input-area">
-            <p>Don't have your card? Enter your name manually to search records.</p>
-            <div class="input-group">
-                <input type="text" id="manual-name-input" placeholder="Enter Full Name...">
-                <button onclick="manualLogin()">Search</button>
+            <div class="system-pill">
+                <span class="system-pill-dot"></span>
+                RFID Scanner Online
             </div>
         </div>
+    </header>
 
-        <!-- --- Dev Testing Buttons --- -->
-<!--        <div class="dev-buttons">-->
-<!--            <p>Developer Simulation Controls</p>-->
-<!--            <button onclick="simulateLogin('admin')">Simulate Scan Admin Card</button>-->
-<!--            <button onclick="simulateLogin('user')">Scan User Card</button>-->
-<!--            <button onclick="simulateLogin('unregistered')">Scan Unknown Card</button>-->
-<!--        </div>-->
-    </div>
+    <!-- Main Two-Column Content -->
+    <main class="main-wrapper">
+
+        <!-- Left Column: What SmartAyuda Is About -->
+        <section class="info-panel" aria-label="About SmartAyuda">
+            <div class="eyebrow">IoT-Powered Public Transparency</div>
+
+            <h2 class="hero-title">
+                Fast, Fair, and <span>Verifiable</span> Disaster Relief Tracking.
+            </h2>
+
+            <p class="hero-desc">
+                SmartAyuda replaces slow, fragile paper distribution lists with tap-to-scan RFID cards and a permanent online record. Residents can review every relief package they have received, while field workers log distributions accurately in seconds.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2"/>
+                            <line x1="2" y1="10" x2="22" y2="10"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Tap-to-Scan RFID Access</h3>
+                        <p>Portable field scanners instantly identify registered resident and administrator cards—no passwords or slow manual sign-ins needed.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon emerald" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Fair, Duplicate-Free Distribution</h3>
+                        <p>Each aid claim is timestamped and checked automatically to prevent double claims in the same relief batch so supplies reach every household.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon amber" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Permanent Public Record</h3>
+                        <p>Saved relief records are locked against deletion, giving communities and local officials a reliable, auditable history of supplies distributed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="how-it-works">
+                <h4>How It Works</h4>
+                <div class="steps-row">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <strong>Tap or Search</strong>
+                        Tap your RFID card on the scanner or type your full name.
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <strong>Instant Verification</strong>
+                        The system identifies your account and role automatically.
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <strong>Access Portal</strong>
+                        View personal aid history or open the relief distribution desk.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column: Interactive Scanner & Login Card -->
+        <section class="login-container" aria-label="System Login Portal">
+            <div class="card-accent"></div>
+
+            <div class="login-body">
+                <div class="portal-header">
+                    <h2>Access Your Portal</h2>
+                    <p>Tap your RFID card on the reader or search by full name</p>
+                </div>
+
+                <!-- Scanner Status Banner -->
+                <div class="scanner-banner" id="scanner-banner" role="status" aria-live="polite">
+                    <div class="scanner-visual" id="scanner-visual" aria-hidden="true">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12a10 10 0 0 1 10-10"/>
+                            <path d="M5 12a7 7 0 0 1 7-7"/>
+                            <path d="M8 12a4 4 0 0 1 4-4"/>
+                            <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                            <path d="M22 12a10 10 0 0 1-10 10"/>
+                            <path d="M19 12a7 7 0 0 1-7 7"/>
+                            <path d="M16 12a4 4 0 0 1-4 4"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="scanner-title" id="scanner-title">
+                        <span class="status-dot" id="status-dot"></span> Waiting for Card Scan...
+                    </h3>
+                    <p class="scanner-details" id="scanner-details">Tap your RFID card to log in automatically.</p>
+                </div>
+
+                <div class="divider">Or Search Manually</div>
+
+                <!-- Manual Name Input Area -->
+                <div class="manual-input-area">
+                    <label for="manual-name-input">Resident or Staff Full Name</label>
+                    <p class="manual-hint">Don't have your card? Enter your registered name to look up records.</p>
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input
+                                type="text"
+                                id="manual-name-input"
+                                placeholder="e.g., Juan Dela Cruz"
+                                autocomplete="name"
+                                onkeydown="if (event.key === 'Enter') manualLogin();"
+                            >
+                        </div>
+                        <button type="button" onclick="manualLogin()">Search</button>
+                    </div>
+                    <p class="input-feedback" id="input-feedback" role="alert"></p>
+                </div>
+
+                <!-- Role Info Summary -->
+                <div class="role-notes">
+                    <div class="role-chip">
+                        <strong>Residents</strong>
+                        Check profile details and chronological relief history.
+                    </div>
+                    <div class="role-chip">
+                        <strong>Relief Workers</strong>
+                        Manage distribution desks, supplies, and card registration.
+                    </div>
+                </div>
+
+                <!-- Dev Testing Buttons -->
+                <!--
+                <div class="dev-buttons">
+                    <p>Developer Simulation Controls</p>
+                    <button type="button" onclick="simulateLogin('admin', 'Admin User')">Simulate Scan Admin Card</button>
+                    <button type="button" onclick="simulateLogin('user', 'Juan Dela Cruz')">Scan User Card</button>
+                    <button type="button" onclick="simulateLogin('unregistered')">Scan Unknown Card</button>
+                </div>
+                -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        SmartAyuda Disaster Relief Public Record System &bull; Transparent Aid Distribution
+    </footer>
 
     <!-- JavaScript to handle the UI login logic -->
     <script>
+        let isRedirecting = false;
+
+        function setScannerIcon(state) {
+            const visual = document.getElementById('scanner-visual');
+            if (!visual) return;
+
+            if (state === 'success') {
+                visual.innerHTML = `
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>`;
+            } else if (state === 'error') {
+                visual.innerHTML = `
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>`;
+            } else {
+                visual.innerHTML = `
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12a10 10 0 0 1 10-10"/>
+                        <path d="M5 12a7 7 0 0 1 7-7"/>
+                        <path d="M8 12a4 4 0 0 1 4-4"/>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                        <path d="M22 12a10 10 0 0 1-10 10"/>
+                        <path d="M19 12a7 7 0 0 1-7 7"/>
+                        <path d="M16 12a4 4 0 0 1-4 4"/>
+                    </svg>`;
+            }
+        }
+
         function simulateLogin(role, name = '') {
+            if (isRedirecting) return;
+
             const banner = document.getElementById('scanner-banner');
             const title = document.getElementById('scanner-title');
             const details = document.getElementById('scanner-details');
+            const feedback = document.getElementById('input-feedback');
+
+            if (feedback) feedback.textContent = '';
 
             // Reset banner classes
             banner.className = 'scanner-banner';
 
             if (role === 'admin') {
+                isRedirecting = true;
                 localStorage.setItem('adminName', name);
                 banner.classList.add('linked');
-                title.innerHTML = '✅ Admin Recognized';
-                details.innerHTML = 'Welcome, Administrator. Logging you in...';
+                setScannerIcon('success');
+                title.innerHTML = 'Admin Recognized';
+                details.textContent = name
+                    ? `Welcome, ${name}. Opening Relief Distribution Desk...`
+                    : 'Welcome, Administrator. Logging you in...';
 
                 // Automatically redirect to the admin portal after 1.5 seconds
                 setTimeout(() => {
@@ -234,46 +895,55 @@
                 }, 1500);
 
             } else if (role === 'user') {
+                isRedirecting = true;
                 banner.classList.add('linked');
-                title.innerHTML = '✅ User Recognized';
+                setScannerIcon('success');
+                title.innerHTML = 'User Recognized';
                 localStorage.setItem('userName', name);
-                details.innerHTML = 'Welcome, ' + name + '. Accessing your records...';
+                details.textContent = `Welcome, ${name}. Accessing your relief records...`;
 
-                // Automatically redirect to the user's view (adjust filename as needed)
+                // Automatically redirect to the user's view
                 setTimeout(() => {
                     window.location.href = 'index.html';
                 }, 1500);
 
             } else {
                 banner.classList.add('unlinked');
-                title.innerHTML = '⚠️ Access Denied';
-                details.innerHTML = 'Unregistered card. Please see an administrator to register this card.';
+                setScannerIcon('error');
+                title.innerHTML = 'Access Denied';
+                details.textContent = 'Unregistered card or name not found. Please see an administrator to register.';
 
                 // Reset back to scanning mode after 3 seconds
                 setTimeout(resetScanner, 3000);
             }
         }
 
-        // 3. Action for when an Unknown/Unregistered Card is tapped
+        // Action for when an Unknown/Unregistered Card is tapped
         function simulateUnknownScan() {
             const banner = document.getElementById('scanner-banner');
             const title = document.getElementById('scanner-title');
             const details = document.getElementById('scanner-details');
 
             banner.className = 'scanner-banner unlinked';
-            title.innerHTML = '⚠️ Access Denied';
-            details.innerHTML = 'Unregistered card. Please see an administrator to register this card.';
+            setScannerIcon('error');
+            title.innerHTML = 'Access Denied';
+            details.textContent = 'Unregistered card. Please see an administrator to register this card.';
 
             setTimeout(resetScanner, 3000);
         }
 
         function manualLogin() {
-            const nameInput = document.getElementById('manual-name-input').value;
+            const inputEl = document.getElementById('manual-name-input');
+            const feedback = document.getElementById('input-feedback');
+            const nameInput = inputEl.value.trim();
 
-            if (nameInput.trim() === "") {
-                alert("Please enter a name to search.");
+            if (nameInput === '') {
+                feedback.textContent = 'Please enter a full name to search.';
+                inputEl.focus();
                 return;
             }
+
+            feedback.textContent = '';
 
             fetch('/api/manual_login/', {
                 method: 'POST',
@@ -287,20 +957,29 @@
                 } else {
                     simulateLogin('unregistered');
                 }
+            })
+            .catch(error => {
+                console.error('Manual login error:', error);
+                feedback.textContent = 'Unable to reach the server. Please check your connection.';
             });
         }
 
         function resetScanner() {
+            if (isRedirecting) return;
+
             const banner = document.getElementById('scanner-banner');
             const title = document.getElementById('scanner-title');
             const details = document.getElementById('scanner-details');
 
             banner.className = 'scanner-banner';
+            setScannerIcon('waiting');
             title.innerHTML = '<span class="status-dot" id="status-dot"></span> Waiting for Card Scan...';
-            details.innerHTML = 'Tap your RFID card to log in automatically.';
+            details.textContent = 'Tap your RFID card to log in automatically.';
         }
 
         function pollScanner() {
+            if (isRedirecting) return;
+
             fetch('/api/check_scanner/')
                 .then(response => response.json())
                 .then(data => {
@@ -311,7 +990,8 @@
                             simulateLogin('unregistered');
                         }
                     }
-                });
+                })
+                .catch(error => console.error('Scanner poll error:', error));
         }
 
         setInterval(pollScanner, 1500);
@@ -320,4 +1000,3 @@
 </body>
 </html>
 <!--This is the user_portal.html-->
-
