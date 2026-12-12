@@ -4,445 +4,1021 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartAyuda - Relief Distribution Desk</title>
+    <title>SmartAyuda — Relief Distribution Desk</title>
 
     <style>
-        /* Base Styles */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --slate: #475569;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --success: #16a34a;
+            --success-dark: #15803d;
+            --success-bg: #f0fdf4;
+            --success-border: #86efac;
+            --warning: #f59e0b;
+            --warning-dark: #d97706;
+            --danger: #dc2626;
+            --danger-dark: #b91c1c;
+            --danger-bg: #fef2f2;
+            --danger-border: #fca5a5;
+            --cyan: #0284c7;
+            --cyan-bg: #f0f9ff;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.12);
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
             margin: 0;
-            padding: 40px 20px;
-            color: #333;
+            min-height: 100vh;
+            color: var(--navy);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.10), transparent 36%),
+                radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.09), transparent 38%);
+            display: flex;
+            flex-direction: column;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #007bff;
-            padding-bottom: 15px;
+        /* --- Top Navigation Bar --- */
+        .topbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
         }
 
-        .header h1 {
-            color: #007bff;
-            font-size: 2.5em;
+        .topbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 13px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--navy);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+            flex-shrink: 0;
+        }
+
+        .brand-text h1 {
+            font-size: 1.2rem;
             margin: 0;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-text span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .admin-badge p {
+            margin: 0;
+        }
+
+        .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: #ffffff;
+            color: var(--danger);
+            border: 1.5px solid #fecaca;
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--danger);
+            border-color: var(--danger);
+            color: #ffffff;
+        }
+
+        /* --- Main Workspace --- */
+        .main-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 24px 48px;
+        }
+
+        .page-intro {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .page-intro-title h2 {
+            margin: 0 0 4px 0;
+            font-size: clamp(1.55rem, 2.5vw, 2rem);
+            letter-spacing: -0.03em;
+            color: var(--navy);
+        }
+
+        .page-intro-title p {
+            margin: 0;
+            color: var(--slate);
+            font-size: 0.94rem;
+        }
+
+        .date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--border);
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--navy-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .date-pill svg {
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* --- Two-Column Dashboard Grid --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* --- Card Shell --- */
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .card-accent {
+            height: 5px;
+            background: linear-gradient(90deg, #2563eb, #0ea5e9, #10b981);
+        }
+
+        .card-accent.emerald {
+            background: linear-gradient(90deg, #10b981, #0ea5e9);
+        }
+
+        .card-body {
+            padding: 26px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card-header h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--navy);
+            letter-spacing: -0.01em;
+        }
+
+        .card-header p {
+            margin: 3px 0 0 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .mode-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .mode-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
         }
 
         /* --- Scanner Banner Styles --- */
         .scanner-banner {
-            background-color: #f8f9fa;
-            border: 2px dashed #007bff;
-            border-radius: 8px;
-            padding: 20px;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 2px dashed #93c5fd;
+            border-radius: var(--radius-md);
+            padding: 26px 20px;
             text-align: center;
-            margin-bottom: 15px;
             transition: all 0.3s ease;
         }
 
         .scanner-banner.linked {
-            border: 2px solid #28a745;
-            background-color: #d4edda;
+            border: 2px solid var(--success);
+            background: var(--success-bg);
         }
 
         .scanner-banner.unlinked {
-            border: 2px solid #dc3545;
-            background-color: #f8d7da;
+            border: 2px solid var(--danger);
+            background: var(--danger-bg);
         }
 
         .scanner-banner.duplicate-error {
-            border: 2px solid #dc3545;
-            background-color: #f8d7da;
+            border: 2px solid var(--danger);
+            background-color: #fee2e2;
             animation: blinkRedBanner 0.4s ease-in-out 5;
         }
 
-        .status-dot.error-light {
-            background-color: #dc3545;
-            box-shadow: 0 0 10px rgba(220, 53, 69, 0.9);
-            animation: blinkRedLight 0.4s ease-in-out 5;
+        .scanner-visual {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .scanner-visual::after {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2px solid rgba(37, 99, 235, 0.35);
+            animation: ripple 1.8s infinite ease-out;
+        }
+
+        .scanner-banner.linked .scanner-visual {
+            background: #dcfce7;
+            color: var(--success);
+        }
+
+        .scanner-banner.linked .scanner-visual::after {
+            border-color: rgba(22, 163, 74, 0.45);
+            animation: none;
+        }
+
+        .scanner-banner.unlinked .scanner-visual,
+        .scanner-banner.duplicate-error .scanner-visual {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .scanner-banner.unlinked .scanner-visual::after,
+        .scanner-banner.duplicate-error .scanner-visual::after {
+            border-color: rgba(220, 38, 38, 0.45);
+            animation: none;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0.95); opacity: 0.85; }
+            100% { transform: scale(1.32); opacity: 0; }
         }
 
         @keyframes blinkRedBanner {
             0%, 100% {
-                background-color: #f8d7da;
-                border-color: #dc3545;
-                box-shadow: 0 0 0 rgba(220, 53, 69, 0);
+                background-color: #fee2e2;
+                border-color: #dc2626;
+                box-shadow: 0 0 0 rgba(220, 38, 38, 0);
             }
             50% {
                 background-color: #ff4d4d;
-                border-color: #a71d2a;
-                box-shadow: 0 0 20px rgba(220, 53, 69, 0.9);
+                border-color: #991b1b;
+                box-shadow: 0 0 22px rgba(220, 38, 38, 0.85);
             }
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+            flex-shrink: 0;
+        }
+
+        .status-dot.error-light {
+            background-color: var(--danger);
+            box-shadow: 0 0 10px rgba(220, 38, 38, 0.9);
+            animation: blinkRedLight 0.4s ease-in-out 5;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
         }
 
         @keyframes blinkRedLight {
             0%, 100% {
                 opacity: 1;
-                box-shadow: 0 0 12px 4px rgba(220, 53, 69, 0.95);
+                box-shadow: 0 0 12px 4px rgba(220, 38, 38, 0.95);
             }
             50% {
                 opacity: 0.1;
-                box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
             }
         }
 
         .scanner-title {
-            font-size: 1.3em;
-            font-weight: bold;
-            color: #333;
-            margin: 0 0 10px 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0 0 8px 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 8px;
         }
 
         .scanner-details {
-            font-size: 1.1em;
-            color: #555;
+            font-size: 0.94rem;
+            color: var(--slate);
             margin: 0;
+            line-height: 1.55;
         }
 
-        .status-dot {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            background-color: #007bff;
-            border-radius: 50%;
-            margin-right: 10px;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+        .banner-actions {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .register-btn {
-            background-color: #dc3545;
-            color: white;
-            padding: 8px 16px;
+            background-color: var(--danger);
+            color: #ffffff;
+            padding: 9px 18px;
             border: none;
-            border-radius: 4px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
-            font-weight: bold;
-            margin-top: 10px;
+            font-weight: 600;
+            font-size: 0.88rem;
             display: none;
+            transition: background 0.2s;
         }
 
         .register-btn:hover {
-            background-color: #c82333;
+            background-color: var(--danger-dark);
         }
 
         .edit-btn {
-            background-color: #ffc107;
-            color: #333;
-            padding: 6px 12px;
+            background-color: var(--warning);
+            color: var(--navy);
+            padding: 9px 18px;
             border: none;
-            border-radius: 4px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
-            font-weight: bold;
-            font-size: 0.9em;
-            margin-top: 10px;
+            font-weight: 600;
+            font-size: 0.88rem;
             display: none;
+            transition: background 0.2s;
         }
 
         .edit-btn:hover {
-            background-color: #e0a800;
+            background-color: var(--warning-dark);
+            color: #ffffff;
         }
 
-        /* Testing Buttons */
+        /* --- Scanner Controls (Assign Supply & Reset) --- */
         .dev-buttons {
-            text-align: center;
-            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
         }
 
         .dev-buttons button {
-            padding: 8px 15px;
-            margin: 0 5px;
+            flex: 1;
+            min-width: 130px;
+            padding: 11px 16px;
             cursor: pointer;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            background: #eee;
-            font-size: 0.9em;
-
+            border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-sm);
+            background: #f8fafc;
+            color: var(--navy-light);
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         .dev-buttons button:hover {
-            background: #ddd;
+            background: #e2e8f0;
+            border-color: #94a3b8;
         }
 
         .dev-buttons button.active-assign {
-            background-color: #28a745;
-            color: white;
-            border-color: #28a745;
-            font-weight: bold;
+            background-color: var(--success);
+            color: #ffffff;
+            border-color: var(--success);
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
         }
 
         .dev-buttons button.active-assign:hover {
-            background-color: #218838;
+            background-color: var(--success-dark);
+            border-color: var(--success-dark);
         }
 
-        /* Form Styles */
-        .date-display {
-            text-align: center;
-            font-size: 1.2em;
-            color: #666;
-            font-weight: 500;
-            margin-bottom: 20px;
+        /* --- Supply Form Styles --- */
+        .form-field {
+            margin-bottom: 16px;
         }
 
-        /* Location Input Style */
-        .input-single {
-            display: flex;
-            margin-bottom: 15px;
+        .form-field label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--navy-light);
+            margin-bottom: 6px;
         }
 
-        .input-single input {
-            flex: 1;
-            padding: 15px 20px;
-            font-size: 1.1em;
-            border: 2px solid #ccc;
-            border-radius: 5px;
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+            font-size: 0.95rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-sm);
             outline: none;
-            transition: border-color 0.3s;
+            color: var(--navy);
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .input-single input:focus {
-            border-color: #007bff;
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
         }
 
-        .input-group {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-bottom: 30px;
-        }
-
-        .input-group input {
-            flex: 1;
-            padding: 15px 20px;
-            font-size: 1.1em;
-            border: 2px solid #ccc;
-            border-radius: 5px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .input-group input:focus {
-            border-color: #007bff;
-        }
-
-        .input-group button {
-            background: #28a745;
-            color: white;
-            padding: 0 30px;
-            font-size: 1.1em;
+        .save-supply-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 13px 20px;
+            font-size: 0.96rem;
             border: none;
-            border-radius: 5px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
-        .input-group button:hover {
-            background: #218838;
+        .save-supply-btn:hover {
+            background: var(--primary-dark);
         }
 
-        /* History Log Section */
-        .history-section {
-            margin-top: 40px;
-            border-top: 2px solid #eee;
-            padding-top: 20px;
+        .save-supply-btn:active {
+            transform: scale(0.99);
         }
 
-        .history-section h3 {
-            color: #333;
-            margin-top: 0;
-            margin-bottom: 15px;
+        /* --- History Log Section --- */
+        .assign-tip {
+            background: var(--navy);
+            color: #e2e8f0;
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 0.83rem;
+            line-height: 1.45;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
         }
 
-        /* List Styling for History */
+        .assign-tip svg {
+            color: #60a5fa;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .assign-tip strong {
+            color: #ffffff;
+        }
+
         .history-list {
             list-style: none;
             padding: 0;
             margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         .history-item {
-            background-color: #f8f9fa;
-            border-left: 4px solid #007bff;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 10px;
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            padding: 16px 18px;
+            border-radius: var(--radius-md);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
             animation: slideDown 0.3s ease-out;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .history-item:hover {
+            border-color: #cbd5e1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Highlight the newest batch (which Assign Supply mode targets) */
+        .history-item:first-child:not(#placeholder-history) {
+            background-color: #ffffff;
+            border-color: #bfdbfe;
+            border-left-color: var(--success);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+        }
+
+        .history-item:first-child:not(#placeholder-history) .active-batch-tag {
+            display: inline-flex;
+        }
+
+        .active-batch-tag {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 7px;
+        }
+
+        .history-placeholder {
+            border-left-color: #cbd5e1;
+            color: var(--muted);
+            justify-content: center;
+            text-align: center;
+            padding: 30px 18px;
+            background: #f8fafc;
         }
 
         @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
+            from { opacity: 0; transform: translateY(-8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        .history-info {
+            min-width: 0;
+        }
+
         .history-text {
-            font-size: 1.1em;
-            font-weight: bold;
-            color: #333;
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: var(--navy);
             margin: 0;
+            line-height: 1.35;
         }
 
         .history-location {
-            font-size: 0.95em;
-            color: #007bff;
-            font-weight: 500;
+            font-size: 0.89rem;
+            color: var(--primary-dark);
+            font-weight: 600;
             margin: 5px 0 0 0;
         }
 
         .history-time {
-            font-size: 0.9em;
-            color: #666;
-            margin: 5px 0 0 0;
-            font-style: italic;
+            font-size: 0.81rem;
+            color: var(--muted);
+            margin: 4px 0 0 0;
         }
 
-        /* Updated Actions to Stack Vertically */
         .history-actions {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
             gap: 8px;
+            flex-shrink: 0;
         }
 
-        .history-edit-btn {
-            background-color: #ffc107;
-            color: #333;
-            padding: 5px 10px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.85em;
-            font-weight: bold;
-        }
-
-        .history-edit-btn:hover {
-            background-color: #e0a800;
-        }
-
-        /* NEW: Styles for the Recipient Counter Button */
         .recipient-count-btn {
-            font-size: 0.85em;
-            color: #17a2b8;
+            font-size: 0.82rem;
+            color: var(--cyan);
             font-weight: 600;
-            background-color: #e9ecef;
-            padding: 5px 10px;
-            border: 1px solid #17a2b8;
-            border-radius: 4px;
+            background-color: var(--cyan-bg);
+            padding: 8px 13px;
+            border: 1px solid #bae6fd;
+            border-radius: var(--radius-sm);
             cursor: pointer;
             transition: all 0.2s ease;
+            text-align: center;
         }
 
         .recipient-count-btn:hover {
-            background-color: #17a2b8;
-            color: white;
+            background-color: var(--cyan);
+            border-color: var(--cyan);
+            color: #ffffff;
         }
 
-        .dashboard-container {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        .record-count-badge {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
         }
 
-        .logout-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background-color: #dc3545;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 5px;
-            font-size: 0.95em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s;
+        /* --- Page Footer --- */
+        .page-footer {
+            text-align: center;
+            padding: 16px 24px 24px;
+            color: var(--muted);
+            font-size: 0.82rem;
         }
 
-        .logout-btn:hover {
-            background-color: #c82333;
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 960px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar-inner {
+                padding: 12px 16px;
+            }
+
+            .main-wrapper {
+                padding: 20px 16px 36px;
+            }
+
+            .card-body {
+                padding: 20px 16px;
+            }
+
+            .history-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .history-actions {
+                width: 100%;
+                align-items: stretch;
+            }
+
+            .recipient-count-btn {
+                width: 100%;
+            }
         }
     </style>
 
 </head>
 
 <body>
-    <div class="dashboard-container">
-        <button class="logout-btn" onclick="logout()">Logout</button>
 
-        <div class="header">
-            <p id="admin-name-display" style="color: #555; font-size: 1.2em; font-weight: bold; margin: 0 0 8px 0;">
-                Admin:
-            </p>
-            <h1>Relief Distribution Desk</h1>
-        </div>
-
-        <!-- --- Scanner Status Banner --- -->
-        <div class="scanner-banner" id="scanner-banner">
-            <h3 class="scanner-title" id="scanner-title">
-                <span class="status-dot" id="status-dot"></span> Waiting for Card Scan...
-            </h3>
-            <p class="scanner-details" id="scanner-details">Tap an RFID card to verify link status.</p>
-            <!-- Updated Buttons with URL Parameters -->
-            <button class="register-btn" id="register-btn" onclick="window.location.href='save_user.html?action=register'">Register Card</button>
-            <button class="edit-btn" id="edit-btn" onclick="window.location.href='edit_user.html?action=edit'">Edit Details</button>
-        </div>
-
-        <!-- --- Dev Testing Buttons --- -->
-        <div class="dev-buttons">
-            <button id="assign-supply-btn" onclick="activateAssignSupply()">Assign Supply</button>
-<!--            <button onclick="simulateScanLinkCard()">Simulate Linked Card</button>-->
-<!--            <button onclick="simulateScanUnlinkCard()">Simulate Unlinked Card</button>-->
-            <button onclick="resetScanner()">Reset</button>
-        </div>
-
-        <!-- Auto-populated Date -->
-        <div class="date-display" id="display-date"></div>
-
-        <form id="supply-form" onsubmit="saveSupply(event)">
-            <!-- Location Input -->
-            <div class="input-single">
-                <input type="text" id="location-input" placeholder="Enter distribution location (e.g., San Jose Covered Court)..." required>
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>SmartAyuda</h1>
+                    <span>Relief Distribution Desk</span>
+                </div>
             </div>
 
-            <!-- Supply Input and Save Button -->
-            <div class="input-group">
-                <input type="text" id="supplies-input" placeholder="Enter supplies given (e.g., 5kg Rice, 2 Water)..." required>
-                <button type="submit">Save</button>
-            </div>
-        </form>
+            <div class="topbar-actions">
+                <div class="admin-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <p id="admin-name-display">Admin:</p>
+                </div>
 
-        <!-- History Area -->
-        <div class="history-section">
-            <h3>Recent Saved Records</h3>
-            <ul class="history-list" id="history-list">
-                <li class="history-item" id="placeholder-history" style="border-left-color: #ccc; color: #888; justify-content: center; flex-direction: row;">
-                    <em>No supplies logged for this session yet.</em>
-                </li>
-            </ul>
+                <button class="logout-btn" onclick="logout()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    Logout
+                </button>
+            </div>
         </div>
-    </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-wrapper">
+
+        <!-- Page Heading & Date -->
+        <div class="page-intro">
+            <div class="page-intro-title">
+                <h2>Relief Distribution Desk</h2>
+                <p>Scan RFID cards, register residents, log relief packages, and track aid distribution in real time.</p>
+            </div>
+
+            <div class="date-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span id="display-date"></span>
+            </div>
+        </div>
+
+        <!-- Two-Column Operations Grid -->
+        <div class="dashboard-grid">
+
+            <!-- Left Column: RFID Scanner + New Supply Form -->
+            <div class="left-column">
+
+                <!-- RFID Scanner Card -->
+                <section class="panel-card" aria-label="RFID Card Scanner">
+                    <div class="card-accent"></div>
+                    <div class="card-body">
+                        <div class="card-header">
+                            <div>
+                                <h3>RFID Card Scanner</h3>
+                                <p>Verify card links or distribute the active supply batch</p>
+                            </div>
+                            <div class="mode-pill">
+                                <span class="mode-pill-dot"></span>
+                                Scanner Live
+                            </div>
+                        </div>
+
+                        <!-- Scanner Status Banner -->
+                        <div class="scanner-banner" id="scanner-banner" role="status" aria-live="polite">
+                            <div class="scanner-visual" id="scanner-visual" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12a10 10 0 0 1 10-10"/>
+                                    <path d="M5 12a7 7 0 0 1 7-7"/>
+                                    <path d="M8 12a4 4 0 0 1 4-4"/>
+                                    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                                    <path d="M22 12a10 10 0 0 1-10 10"/>
+                                    <path d="M19 12a7 7 0 0 1-7 7"/>
+                                    <path d="M16 12a4 4 0 0 1-4 4"/>
+                                </svg>
+                            </div>
+
+                            <h3 class="scanner-title" id="scanner-title">
+                                <span class="status-dot" id="status-dot"></span> Waiting for Card Scan...
+                            </h3>
+                            <p class="scanner-details" id="scanner-details">Tap an RFID card to verify link status.</p>
+
+                            <div class="banner-actions">
+                                <!-- Updated Buttons with URL Parameters -->
+                                <button class="register-btn" id="register-btn" onclick="window.location.href='save_user.html?action=register'">Register Card</button>
+                                <button class="edit-btn" id="edit-btn" onclick="window.location.href='edit_user.html?action=edit'">Edit Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Scanner Mode Controls -->
+                        <div class="dev-buttons">
+                            <button type="button" id="assign-supply-btn" onclick="activateAssignSupply()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                Assign Supply
+                            </button>
+                            <!--
+                            <button type="button" onclick="simulateScanLinkCard()">Simulate Linked Card</button>
+                            <button type="button" onclick="simulateScanUnlinkCard()">Simulate Unlinked Card</button>
+                            -->
+                            <button type="button" onclick="resetScanner()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="1 4 1 10 7 10"/>
+                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                </svg>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Log New Supply Batch Card -->
+                <section class="panel-card" aria-label="Log Relief Supplies">
+                    <div class="card-accent emerald"></div>
+                    <div class="card-body">
+                        <div class="card-header">
+                            <div>
+                                <h3>Create Relief Supply Record</h3>
+                                <p>Save a location and package list before assigning to residents</p>
+                            </div>
+                        </div>
+
+                        <form id="supply-form" onsubmit="saveSupply(event)">
+                            <div class="form-field">
+                                <label for="location-input">Distribution Location</label>
+                                <div class="input-wrapper">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <input
+                                        type="text"
+                                        class="form-input"
+                                        id="location-input"
+                                        placeholder="e.g., San Jose Covered Court"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="supplies-input">Supplies Included</label>
+                                <div class="input-wrapper">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                    </svg>
+                                    <input
+                                        type="text"
+                                        class="form-input"
+                                        id="supplies-input"
+                                        placeholder="e.g., 5kg Rice, 2 Water, Canned Goods"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <button type="submit" class="save-supply-btn">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                    <polyline points="17 21 17 13 7 13 7 21"/>
+                                    <polyline points="7 3 7 8 15 8"/>
+                                </svg>
+                                Save Supply Record
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column: Recent Saved Records -->
+            <section class="panel-card" aria-label="Recent Saved Records">
+                <div class="card-accent"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Saved Records</h3>
+                            <p>Permanent relief distribution logs</p>
+                        </div>
+                        <span class="record-count-badge" id="record-count-badge">0 Records</span>
+                    </div>
+
+                    <div class="assign-tip">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <div>
+                            <strong>Assign Supply Mode:</strong> Clicking <strong>Assign Supply</strong> links tapped resident cards to the newest record at the top of this list and triggers a buzzer alert if a duplicate claim is detected.
+                        </div>
+                    </div>
+
+                    <ul class="history-list" id="history-list">
+                        <li class="history-item history-placeholder" id="placeholder-history">
+                            <em>No supplies logged for this session yet.</em>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        SmartAyuda Disaster Relief Public Record System &bull; Administrator Desk
+    </footer>
 
     <script>
         function checkAdminAuth() {
+            // Allow direct preview when right-clicking -> Run in PyCharm
+            if (window.location.port === '63342' || window.location.protocol === 'file:') {
+                return;
+            }
             if (!localStorage.getItem('adminName')) {
                 window.location.replace('/');
             }
         }
+
         checkAdminAuth();
         window.addEventListener('pageshow', checkAdminAuth);
 
@@ -454,12 +1030,50 @@
             document.getElementById('admin-name-display').innerText = 'Admin: ' + loggedInAdmin;
         }
 
+        function setScannerIcon(state) {
+            const visual = document.getElementById('scanner-visual');
+            if (!visual) return;
+
+            if (state === 'success') {
+                visual.innerHTML = `
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>`;
+            } else if (state === 'error') {
+                visual.innerHTML = `
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>`;
+            } else {
+                visual.innerHTML = `
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12a10 10 0 0 1 10-10"/>
+                        <path d="M5 12a7 7 0 0 1 7-7"/>
+                        <path d="M8 12a4 4 0 0 1 4-4"/>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                        <path d="M22 12a10 10 0 0 1-10 10"/>
+                        <path d="M19 12a7 7 0 0 1-7 7"/>
+                        <path d="M16 12a4 4 0 0 1-4 4"/>
+                    </svg>`;
+            }
+        }
+
+        function updateRecordCountBadge() {
+            const badge = document.getElementById('record-count-badge');
+            const items = document.querySelectorAll('#history-list .history-item:not(#placeholder-history)');
+            if (badge) {
+                badge.textContent = `${items.length} ${items.length === 1 ? 'Record' : 'Records'}`;
+            }
+        }
+
         function syncAssignMode(isActive) {
             fetch(`/api/check_scanner/?assign_mode=${isActive ? 1 : 0}&sync_only=1`)
                 .catch(error => console.error('Error syncing assign mode:', error));
         }
 
-        // Helper function to turn the Assign Supply button back to normal gray
+        // Helper function to turn the Assign Supply button back to default styling
         function clearAssignSupplyBtn() {
             const assignBtn = document.getElementById('assign-supply-btn');
             if (assignBtn) {
@@ -532,6 +1146,7 @@
 
             // Update scanner banner to prompt for card tap
             banner.className = 'scanner-banner';
+            setScannerIcon('waiting');
             title.innerHTML = '<span class="status-dot" id="status-dot"></span> Tap card to assign supply';
             details.innerHTML = 'Tap a registered RFID card to assign the current supply record.';
 
@@ -547,17 +1162,17 @@
             const registerBtn = document.getElementById('register-btn');
             const editBtn = document.getElementById('edit-btn');
 
-            clearAssignSupplyBtn()
+            clearAssignSupplyBtn();
 
-            // Create a mock scanData object for the simulation
             const mockScanData = {
                 name: "Juan Dela Cruz",
                 uid: "A1B2C3D4"
             };
 
             banner.className = 'scanner-banner linked';
-            title.innerHTML = '✅ Card Recognized';
-            details.innerHTML = `<strong>Full name:</strong> ${mockScanData.name} <br> <small style="color: #666;">UID: ${mockScanData.uid}</small>`;
+            setScannerIcon('success');
+            title.innerHTML = 'Card Recognized';
+            details.innerHTML = `<strong>Full name:</strong> ${mockScanData.name} <br> <small style="color: #64748b;">UID: ${mockScanData.uid}</small>`;
 
             registerBtn.style.display = 'none';
             editBtn.style.display = 'inline-block';
@@ -571,16 +1186,16 @@
             const registerBtn = document.getElementById('register-btn');
             const editBtn = document.getElementById('edit-btn');
 
-            clearAssignSupplyBtn()
+            clearAssignSupplyBtn();
 
-            // Create a mock scanData object for the simulation
             const mockScanData = {
                 uid: "E5F6G7H8"
             };
 
             banner.className = 'scanner-banner unlinked';
-            title.innerHTML = '⚠️ Unregistered Card';
-            details.innerHTML = `This card is not linked to any user. Please register. <br> <small style="color: #666;">UID: ${mockScanData.uid}</small>`;
+            setScannerIcon('error');
+            title.innerHTML = 'Unregistered Card';
+            details.innerHTML = `This card is not linked to any user. Please register. <br> <small style="color: #64748b;">UID: ${mockScanData.uid}</small>`;
 
             registerBtn.style.display = 'inline-block';
             editBtn.style.display = 'none';
@@ -602,7 +1217,8 @@
 
             const newHistoryHTML = `
                 <li class="history-item" id="${itemId}">
-                    <div>
+                    <div class="history-info">
+                        <span class="active-batch-tag">Active for Assignment</span>
                         <p class="history-text" id="text-${itemId}">${supplies}</p>
                         <p class="history-location" id="loc-${itemId}">Location: ${location}</p>
                         <p class="history-time">Saved on: ${dateString} at ${timeString}</p>
@@ -615,6 +1231,7 @@
 
             const historyList = document.getElementById('history-list');
             historyList.insertAdjacentHTML('afterbegin', newHistoryHTML);
+            updateRecordCountBadge();
         }
 
         // --- Load Previously Saved Records on Page Refresh ---
@@ -657,34 +1274,7 @@
             .then(data => {
                 if (data.status === 'success') {
                     editingLogId = null;
-
-                    const now = new Date();
-                    const timeOptions = { hour: 'numeric', minute: '2-digit', hour12: true };
-                    const dateString = now.toLocaleDateString('en-US', headerDateOptions);
-                    const timeString = now.toLocaleTimeString('en-US', timeOptions);
-
-                    const placeholder = document.getElementById('placeholder-history');
-                    if (placeholder) {
-                        placeholder.remove();
-                    }
-
-                    const itemId = 'history-item-' + data.id;
-
-                    const newHistoryHTML = `
-                        <li class="history-item" id="${itemId}">
-                            <div>
-                                <p class="history-text" id="text-${itemId}">${supplies}</p>
-                                <p class="history-location" id="loc-${itemId}">Location: ${location}</p>
-                                <p class="history-time">Saved on: ${dateString} at ${timeString}</p>
-                            </div>
-                            <div class="history-actions">
-                                <button class="recipient-count-btn" id="count-${itemId}" onclick="window.open('recipients.html?log_id=${data.id}', '_blank')">Number of people received aid: ${data.recipient_count}</button>
-                            </div>
-                        </li>
-                    `;
-
-                    const historyList = document.getElementById('history-list');
-                    historyList.insertAdjacentHTML('afterbegin', newHistoryHTML);
+                    renderHistoryItem(data.id, location, supplies, new Date(), data.recipient_count ?? 0);
 
                     document.getElementById('location-input').value = "";
                     document.getElementById('supplies-input').value = "";
@@ -737,16 +1327,16 @@
                 registerBtn.style.display = 'none';
                 editBtn.style.display = 'none';
 
-                    if (isAssignMode) {
+                if (isAssignMode) {
                     if (scanData.role && scanData.role.toLowerCase() === 'admin') {
                         banner.classList.add('unlinked');
-                        title.innerHTML = '⛔ Admin Card Blocked';
-                        details.innerHTML = `<strong>Full name:</strong> ${scanData.name} (Admin) <br> <small style="color: #666;">UID: ${scanData.uid}</small><br><span style="color: #a71d2a; font-weight: bold; display: inline-block; margin-top: 10px;">Admin users cannot receive relief supplies.</span>`;
+                        setScannerIcon('error');
+                        title.innerHTML = 'Admin Card Blocked';
+                        details.innerHTML = `<strong>Full name:</strong> ${scanData.name} (Admin) <br> <small style="color: #64748b;">UID: ${scanData.uid}</small><br><span style="color: #b91c1c; font-weight: bold; display: inline-block; margin-top: 8px;">Admin users cannot receive relief supplies.</span>`;
                         return;
                     }
 
                     const historyList = document.getElementById('history-list');
-
                     const topRecord = historyList.querySelector('.history-item:not(#placeholder-history)');
 
                     if (topRecord) {
@@ -754,8 +1344,9 @@
                         const locationText = topRecord.querySelector('.history-location').innerText.replace('Location: ', '').trim();
                         const adminLogId = topRecord.id.replace('history-item-', '');
 
+                        setScannerIcon('waiting');
                         title.innerHTML = '<span class="status-dot" id="status-dot"></span> Checking Supply Record...';
-                        details.innerHTML = `<strong>Full name:</strong> ${scanData.name} <br> <small style="color: #666;">UID: ${scanData.uid}</small>`;
+                        details.innerHTML = `<strong>Full name:</strong> ${scanData.name} <br> <small style="color: #64748b;">UID: ${scanData.uid}</small>`;
 
                         // Send UID to Django to check for duplicates and attach the user
                         assignSupplyToUser(scanData.uid, suppliesText, locationText, adminLogId);
@@ -765,8 +1356,9 @@
                     }
                 } else {
                     banner.classList.add('linked');
-                    title.innerHTML = '✅ Card Recognized';
-                    details.innerHTML = `<strong>Full name:</strong> ${scanData.name} <br> <small style="color: #666;">UID: ${scanData.uid}</small>`;
+                    setScannerIcon('success');
+                    title.innerHTML = 'Card Recognized';
+                    details.innerHTML = `<strong>Full name:</strong> ${scanData.name} <br> <small style="color: #64748b;">UID: ${scanData.uid}</small>`;
                     editBtn.style.display = 'inline-block';
                     editBtn.onclick = () => window.location.href = `edit_user.html?action=edit&uid=${scanData.uid}`;
                 }
@@ -775,8 +1367,9 @@
                     clearAssignSupplyBtn();
                 }
                 banner.classList.add('unlinked');
-                title.innerHTML = '⚠️ Unregistered Card';
-                details.innerHTML = `This card is not linked to any user. Please register. <br> <small style="color: #666;">UID: ${scanData.uid}</small>`;
+                setScannerIcon('error');
+                title.innerHTML = 'Unregistered Card';
+                details.innerHTML = `This card is not linked to any user. Please register. <br> <small style="color: #64748b;">UID: ${scanData.uid}</small>`;
                 registerBtn.style.display = 'inline-block';
                 editBtn.style.display = 'none';
                 registerBtn.onclick = () => window.location.href = `save_user.html?action=register&uid=${scanData.uid}`;
@@ -802,8 +1395,9 @@
 
                 if (data.status === 'success') {
                     banner.className = 'scanner-banner linked';
-                    title.innerHTML = '✅ Supply Assigned!';
-                    details.innerHTML += `<br><span style="color: #28a745; font-weight: bold; display: inline-block; margin-top: 10px;">Assigned: ${supplies} (${location})</span>`;
+                    setScannerIcon('success');
+                    title.innerHTML = 'Supply Assigned!';
+                    details.innerHTML += `<br><span style="color: #15803d; font-weight: bold; display: inline-block; margin-top: 8px;">Assigned: ${supplies} (${location})</span>`;
 
                     const countBtn = document.getElementById(`count-history-item-${data.log_id}`);
                     if (countBtn) {
@@ -814,22 +1408,25 @@
                     banner.className = 'scanner-banner';
                     void banner.offsetWidth;
                     banner.classList.add('duplicate-error');
+                    setScannerIcon('error');
 
-                    title.innerHTML = '<span class="status-dot error-light"></span> ❌ Duplicate Claim Detected!';
-                    details.innerHTML += `<br><span style="color: #a71d2a; font-weight: bold; display: inline-block; margin-top: 10px;">${data.message}</span>`;
+                    title.innerHTML = '<span class="status-dot error-light"></span> Duplicate Claim Detected!';
+                    details.innerHTML += `<br><span style="color: #b91c1c; font-weight: bold; display: inline-block; margin-top: 8px;">${data.message}</span>`;
 
                     playErrorBuzzer();
                 } else {
                     banner.className = 'scanner-banner unlinked';
-                    title.innerHTML = '❌ Assignment Failed';
-                    details.innerHTML += `<br><span style="color: #a71d2a; font-weight: bold; display: inline-block; margin-top: 10px;">${data.message}</span>`;
+                    setScannerIcon('error');
+                    title.innerHTML = 'Assignment Failed';
+                    details.innerHTML += `<br><span style="color: #b91c1c; font-weight: bold; display: inline-block; margin-top: 8px;">${data.message}</span>`;
                 }
             })
             .catch(error => {
                 console.error('Error assigning supply:', error);
                 const banner = document.getElementById('scanner-banner');
                 banner.className = 'scanner-banner unlinked';
-                document.getElementById('scanner-title').innerHTML = '❌ Network Error';
+                setScannerIcon('error');
+                document.getElementById('scanner-title').innerHTML = 'Network Error';
                 alert("Network Error: Could not link supply to user.");
             });
         }
@@ -841,9 +1438,10 @@
             const registerBtn = document.getElementById('register-btn');
             const editBtn = document.getElementById('edit-btn');
 
-            clearAssignSupplyBtn()
+            clearAssignSupplyBtn();
 
             banner.className = 'scanner-banner';
+            setScannerIcon('waiting');
             title.innerHTML = '<span class="status-dot" id="status-dot"></span> Waiting for Card Scan...';
             details.innerHTML = 'Tap an RFID card to verify link status.';
             registerBtn.style.display = 'none';
@@ -853,9 +1451,12 @@
         function logout() {
             localStorage.removeItem('adminName');
             localStorage.removeItem('userName');
-            window.location.replace('/');
+            if (window.location.port === '63342' || window.location.protocol === 'file:') {
+                window.location.replace('user_portal.html');
+            } else {
+                window.location.replace('/');
+            }
         }
     </script>
 </body>
 </html>
-<!-- /*&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;*/-->
