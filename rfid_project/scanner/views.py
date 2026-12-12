@@ -28,23 +28,25 @@ def assign_supply(request):
             return JsonResponse({'status': 'error', 'message': 'Missing card UID.'}, status=400)
 
         try:
+
+
+
+
+
             card = RFIDCard.objects.get(uid=uid)
             owner = get_valid_owner(card)
+            denied_admin_from_receiving_supply = block_admin_from_receiving_supply(owner)
             if not owner:
                 return JsonResponse({'status': 'error', 'message': 'Card not linked to a user.'}, status=400)
+
+
+            if denied_admin_from_receiving_supply:
+                return denied_admin_from_receiving_supply
 
             # Grab the most recent supply record and link the user to it
             latest_supply = AdminSetReliefLog.objects.order_by('-timestamp').first()
             if not latest_supply:
                 return JsonResponse({'status': 'error', 'message': 'No saved supplies found.'}, status=400)
-
-
-
-
-
-
-
-
 
             # Check if this user already received the latest supply record
             already_claimed = (
@@ -65,13 +67,6 @@ def assign_supply(request):
                 'recipient_count': latest_supply.users.count(),
                 'message': 'Supply linked to user successfully!'
             })
-
-
-
-
-
-
-
 
         except RFIDCard.DoesNotExist:
             return JsonResponse({'status': 'error', 'message': 'Card not found in database.'}, status=404)
@@ -156,7 +151,6 @@ def update_user(request):
             return JsonResponse({'status': 'error', 'message': 'Missing required fields'}, status=400)
 
         card = RFIDCard.objects.get(uid=uid)
-
         owner = get_valid_owner(card)
         if not owner:
             return JsonResponse({'status': 'error', 'message': 'This card is not linked to a user'}, status=400)
@@ -316,6 +310,13 @@ def get_user_records(request):
         'uid': card_uid,
         'history': history
     })
+def block_admin_from_receiving_supply(owner):
+    if owner.role and owner.role.lower() == 'admin':
+        return JsonResponse({
+            'status': 'error',
+            'message': 'Admin users cannot receive relief supplies.'
+        }, status=403)
+    return None
 
 def dashboard(request):
     return render(request, 'admin_portal.html')
@@ -335,3 +336,4 @@ def recipients_view(request):
 def index_view(request):
     return render(request, 'index.html')
 
+# // ------------------------------------------------------------------------------------------------------------------------------------------------------------

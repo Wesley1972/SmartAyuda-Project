@@ -16,15 +16,6 @@
             color: #333;
         }
 
-        .dashboard-container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-
         .header {
             text-align: center;
             margin-bottom: 20px;
@@ -53,9 +44,6 @@
             border: 2px solid #28a745;
             background-color: #d4edda;
         }
-
-
-
 
         .scanner-banner.unlinked {
             border: 2px solid #dc3545;
@@ -97,10 +85,6 @@
                 box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
             }
         }
-
-
-
-
 
         .scanner-title {
             font-size: 1.3em;
@@ -187,7 +171,7 @@
         .dev-buttons button:hover {
             background: #ddd;
         }
-        /*-----------------------------------------------------------------------------------------*/
+
         .dev-buttons button.active-assign {
             background-color: #28a745;
             color: white;
@@ -198,7 +182,6 @@
         .dev-buttons button.active-assign:hover {
             background-color: #218838;
         }
-        /*-----------------------------------------------------------------------------------------*/
 
         /* Form Styles */
         .date-display {
@@ -364,13 +347,43 @@
             background-color: #17a2b8;
             color: white;
         }
+
+        .dashboard-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 0.95em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
     </style>
 
 </head>
 
 <body>
-
     <div class="dashboard-container">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+
         <div class="header">
             <p id="admin-name-display" style="color: #555; font-size: 1.2em; font-weight: bold; margin: 0 0 8px 0;">
                 Admin:
@@ -392,8 +405,8 @@
         <!-- --- Dev Testing Buttons --- -->
         <div class="dev-buttons">
             <button id="assign-supply-btn" onclick="activateAssignSupply()">Assign Supply</button>
-            <button onclick="simulateScanLinkCard()">Simulate Linked Card</button>
-            <button onclick="simulateScanUnlinkCard()">Simulate Unlinked Card</button>
+<!--            <button onclick="simulateScanLinkCard()">Simulate Linked Card</button>-->
+<!--            <button onclick="simulateScanUnlinkCard()">Simulate Unlinked Card</button>-->
             <button onclick="resetScanner()">Reset</button>
         </div>
 
@@ -425,6 +438,14 @@
     </div>
 
     <script>
+        function checkAdminAuth() {
+            if (!localStorage.getItem('adminName')) {
+                window.location.replace('/');
+            }
+        }
+        checkAdminAuth();
+        window.addEventListener('pageshow', checkAdminAuth);
+
         const headerDateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
         document.getElementById('display-date').innerText = new Date().toLocaleDateString('en-US', headerDateOptions);
 
@@ -443,14 +464,6 @@
                 assignBtn.style.borderColor = '';
             }
         }
-
-
-
-
-
-
-
-
 
         let audioCtx = null;
 
@@ -519,16 +532,6 @@
             registerBtn.style.display = 'none';
             editBtn.style.display = 'none';
         }
-
-
-
-
-
-
-
-
-
-
 
         // --- Dev Testing Functions ---
         function simulateScanLinkCard() {
@@ -599,7 +602,6 @@
                         <p class="history-time">Saved on: ${dateString} at ${timeString}</p>
                     </div>
                     <div class="history-actions">
-<!--                        <button class="history-edit-btn" onclick="editHistoryItem('${itemId}')">Edit</button>-->
                         <button class="recipient-count-btn" id="count-${itemId}" onclick="window.open('recipients.html?log_id=${id}', '_blank')">Number of people received aid: ${recipientCount}</button>
                     </div>
                 </li>
@@ -670,7 +672,6 @@
                                 <p class="history-time">Saved on: ${dateString} at ${timeString}</p>
                             </div>
                             <div class="history-actions">
-<!--                                <button class="history-edit-btn" onclick="editHistoryItem('${itemId}')">Edit</button>-->
                                 <button class="recipient-count-btn" id="count-${itemId}" onclick="window.open('recipients.html?log_id=${data.id}', '_blank')">Number of people received aid: ${data.recipient_count}</button>
                             </div>
                         </li>
@@ -711,10 +712,6 @@
         // Start listening to the backend automatically every 1.5 seconds
         setInterval(pollScanner, 1500);
 
-
-
-
-
         function updateScannerBanner(scanData) {
             const banner = document.getElementById('scanner-banner');
             const title = document.getElementById('scanner-title');
@@ -731,8 +728,16 @@
                 registerBtn.style.display = 'none';
                 editBtn.style.display = 'none';
 
-                if (isAssignMode) {
+                    if (isAssignMode) {
+                    if (scanData.role && scanData.role.toLowerCase() === 'admin') {
+                        banner.classList.add('unlinked');
+                        title.innerHTML = '⛔ Admin Card Blocked';
+                        details.innerHTML = `<strong>Full name:</strong> ${scanData.name} (Admin) <br> <small style="color: #666;">UID: ${scanData.uid}</small><br><span style="color: #a71d2a; font-weight: bold; display: inline-block; margin-top: 10px;">Admin users cannot receive relief supplies.</span>`;
+                        return;
+                    }
+
                     const historyList = document.getElementById('history-list');
+
                     const topRecord = historyList.querySelector('.history-item:not(#placeholder-history)');
 
                     if (topRecord) {
@@ -820,11 +825,6 @@
             });
         }
 
-
-
-
-
-
         function resetScanner() {
             const banner = document.getElementById('scanner-banner');
             const title = document.getElementById('scanner-title');
@@ -841,24 +841,12 @@
             editBtn.style.display = 'none';
         }
 
-    //     function editHistoryItem(itemId) {
-    //     editingLogId = itemId.replace('history-item-', '');
-    //     const currentSavedText = document.getElementById('text-' + itemId).innerText;
-    //     const currentSavedLoc = document.getElementById('loc-' + itemId).innerText.replace('Location: ', '');
-    //
-    //     document.getElementById('supplies-input').value = currentSavedText;
-    //     document.getElementById('location-input').value = currentSavedLoc;
-    //     document.getElementById(itemId).remove();
-    //
-    //     const historyList = document.getElementById('history-list');
-    //     if (historyList.children.length === 0) {
-    //         historyList.innerHTML = `<li class="history-item" id="placeholder-history" style="border-left-color: #ccc; color: #888; justify-content: center; flex-direction: row;"><em>No supplies logged for this session yet.</em></li>`;
-    //     }
-    //
-    //     document.getElementById('supplies-input').focus();
-    // }
+        function logout() {
+            localStorage.removeItem('adminName');
+            localStorage.removeItem('userName');
+            window.location.replace('/');
+        }
     </script>
-
 </body>
 </html>
-
+<!-- /*&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;*/-->
