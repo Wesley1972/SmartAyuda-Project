@@ -7,8 +7,8 @@ ARDUINO_PORT = 'COM5'
 BAUD_RATE = 115200
 
 # Live or Testing ------------------------------------------------------------------
-# DJANGO_SERVER_URL = 'https://wesley1crabajales.pythonanywhere.com/api/record_scan/'
-DJANGO_SERVER_URL = 'http://127.0.0.1:8000/api/record_scan/'
+DJANGO_SERVER_URL = 'https://wesley1crabajales.pythonanywhere.com/api/record_scan/'
+# DJANGO_SERVER_URL = 'http://127.0.0.1:8000/api/record_scan/'
 # Live or Testing ------------------------------------------------------------------
 
 def listen_to_arduino():
@@ -45,20 +45,12 @@ def listen_to_arduino():
                             reply = response.json()
                             user_name = reply.get('name') or 'Unregistered'
                             ser.write((user_name + "\n").encode('utf-8'))
-# // ------------------------------------------------------------------------------------------------------------------------------------------------------------
-#                         elif response.status_code == 409:
-#                             ser.write(b"DUPLICATE\n")
-#                         else:
-#                             ser.write(b"Server Error\n")
-
                         elif response.status_code == 409:
                             ser.write(b"DUPLICATE\n")
                         elif response.status_code == 403:
                             ser.write(b"ADMIN_BLOCKED\n")
                         else:
                             ser.write(b"Server Error\n")
-# // ------------------------------------------------------------------------------------------------------------------------------------------------------------
-
                     except (requests.exceptions.RequestException, ValueError) as e:
                         print(f"Network Error: Could not reach Django server. {e}")
                         ser.write(b"Server Error\n")
