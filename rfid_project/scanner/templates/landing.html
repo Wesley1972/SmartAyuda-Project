@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAyuda — Disaster Relief Public Record System</title>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --slate: #475569;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --success: #16a34a;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            color: var(--navy);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.11), transparent 36%),
+                radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.10), transparent 38%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Top Navigation Bar --- */
+        .topbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--navy);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+            flex-shrink: 0;
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            margin: 0;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-text span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* --- Main Container --- */
+        .main-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 48px 24px 56px;
+            display: flex;
+            flex-direction: column;
+            gap: 44px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4.2vw, 3.1rem);
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin: 0;
+            color: var(--navy);
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: var(--slate);
+            margin: 0;
+            max-width: 660px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 28px;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.45);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -6px rgba(37, 99, 235, 0.55);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--navy);
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.96rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: #94a3b8;
+            background: #ffffff;
+        }
+
+        /* --- System Abstract Card --- */
+        .abstract-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .card-accent {
+            height: 5px;
+            background: linear-gradient(90deg, #2563eb, #0ea5e9, #10b981);
+        }
+
+        .abstract-body {
+            padding: 32px 34px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .abstract-label {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .abstract-text h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.45rem;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+        }
+
+        .abstract-text p {
+            margin: 0 0 12px 0;
+            font-size: 0.97rem;
+            line-height: 1.7;
+            color: var(--slate);
+        }
+
+        .abstract-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .abstract-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.88rem;
+            color: var(--slate);
+            line-height: 1.45;
+        }
+
+        .highlight-item svg {
+            color: var(--success);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .highlight-item strong {
+            color: var(--navy);
+        }
+
+        /* --- Features Grid --- */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+        }
+
+        .section-heading p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px 22px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: #cbd5e1;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon.emerald {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .feature-icon.amber {
+            background: #fffbeb;
+            color: #d97706;
+        }
+
+        .feature-card h4 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--navy);
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--slate);
+        }
+
+        /* --- How It Works Banner --- */
+        .how-it-works {
+            background: var(--navy);
+            color: #e2e8f0;
+            border-radius: var(--radius-lg);
+            padding: 32px 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .how-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .how-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #ffffff;
+        }
+
+        .how-header span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #93c5fd;
+            font-weight: 700;
+        }
+
+        .steps-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.28);
+            color: #93c5fd;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .step-card h4 {
+            margin: 0 0 6px 0;
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        .step-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+
+        /* --- Bottom Call-to-Action --- */
+        .bottom-cta {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-lg);
+            padding: 30px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .bottom-cta h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.3rem;
+            color: var(--navy);
+        }
+
+        .bottom-cta p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--slate);
+        }
+
+        /* --- Footer --- */
+        .page-footer {
+            text-align: center;
+            padding: 18px 24px 28px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .abstract-body,
+            .feature-grid,
+            .steps-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .topbar-inner {
+                padding: 12px 16px;
+            }
+
+            .nav-cta {
+                padding: 8px 13px;
+                font-size: 0.84rem;
+            }
+
+            .main-wrapper {
+                padding: 30px 16px 40px;
+                gap: 32px;
+            }
+
+            .abstract-body {
+                padding: 22px 18px;
+            }
+
+            .how-it-works {
+                padding: 24px 18px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>SmartAyuda</h1>
+                    <span>Disaster Relief Public Record System</span>
+                </div>
+            </a>
+
+            <a href="user_portal.html" class="nav-cta">
+                Scan ID / Login
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="eyebrow">IoT-Powered Public Transparency</div>
+
+            <h2 class="hero-title">
+                Fast, Fair, and <span>Verifiable</span> Disaster Relief Tracking.
+            </h2>
+
+            <p class="hero-subtitle">
+                A digital public record and RFID-assisted relief distribution system designed to modernize emergency aid delivery, prevent duplicate claims, and keep every distribution transparent.
+            </p>
+
+            <div class="hero-actions">
+                <a href="user_portal.html" class="btn-primary">
+                    Proceed to ID Scanner &amp; Portal
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+                <a href="#how-it-works" class="btn-secondary">How It Works</a>
+            </div>
+        </section>
+
+        <!-- System Abstract -->
+        <section class="abstract-card" aria-label="System Abstract">
+            <div class="card-accent"></div>
+            <div class="abstract-body">
+                <div class="abstract-text">
+                    <span class="abstract-label">System Abstract</span>
+                    <h3>About SmartAyuda</h3>
+                    <p>
+                        During calamities and community relief operations, paper-based distribution lists are slow to manage, prone to damage or loss, and vulnerable to duplicate claiming. <strong>SmartAyuda</strong> addresses these challenges by combining portable Wi-Fi RFID scanners with a centralized Django web portal.
+                    </p>
+                    <p>
+                        When a resident taps their RFID card, the scanner transmits the card ID to the system in real time. Relief workers can register unlinked cards, log supply batches with location and timestamp details, and automatically detect duplicate claims—while residents can access their own verifiable history of relief goods received.
+                    </p>
+                </div>
+
+                <div class="abstract-highlights">
+                    <div class="highlight-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <div><strong>Residents:</strong> View personal profile and chronological history of aid received.</div>
+                    </div>
+                    <div class="highlight-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <div><strong>Relief Workers:</strong> Register cards, log supply batches, and monitor recipient counts.</div>
+                    </div>
+                    <div class="highlight-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <div><strong>Public Accountability:</strong> Permanent records preserve an auditable trail of every distribution.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features -->
+        <section aria-label="Key Features">
+            <div class="section-heading">
+                <h3>Core Capabilities</h3>
+                <p>Built for speed in the field and clarity for the community</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2"/>
+                            <line x1="2" y1="10" x2="22" y2="10"/>
+                        </svg>
+                    </div>
+                    <h4>Tap-to-Scan RFID Access</h4>
+                    <p>Portable scanners instantly identify registered resident and administrator cards—no passwords or slow manual sign-ins required.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon emerald" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h4>Duplicate Claim Prevention</h4>
+                    <p>Every aid claim is timestamped and checked automatically against the active supply batch, alerting workers if a card attempts to claim twice.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon amber" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <h4>Permanent Public Records</h4>
+                    <p>Saved relief batches and recipient logs are locked against deletion, giving communities and officials an auditable history of distributed supplies.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works" id="how-it-works" aria-label="How It Works">
+            <div class="how-header">
+                <h3>How SmartAyuda Works</h3>
+                <span>3 Simple Steps</span>
+            </div>
+
+            <div class="steps-row">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h4>Open the Portal</h4>
+                    <p>Click <strong>Proceed to ID Scanner &amp; Portal</strong> to enter the live RFID authentication screen.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h4>Tap Card or Search Name</h4>
+                    <p>Tap your RFID card on the reader—or type your full name manually if you do not have your card on hand.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h4>Automatic Role Routing</h4>
+                    <p>Residents are routed straight to their relief history, while verified staff open the Relief Distribution Desk.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="bottom-cta">
+            <div>
+                <h3>Ready to access your records?</h3>
+                <p>Proceed to the scanner interface to tap your RFID card or search by registered full name.</p>
+            </div>
+            <a href="user_portal.html" class="btn-primary">
+                Go to ID Scanner
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        SmartAyuda Disaster Relief Public Record System &bull; Transparent Aid Distribution
+    </footer>
+
+</body>
+</html>
