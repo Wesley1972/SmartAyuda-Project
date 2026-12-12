@@ -6,7 +6,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/record_scan/', views.record_scan, name='record_scan'),
     path('api/logs/', views.get_logs, name='get_logs'),
-    path('', views.user_portal_view, name='dashboard'),
+    # path('', views.user_portal_view, name='dashboard'),
     path('api/link_card/', views.link_card, name='link_card'),
     path('api/check_scanner/', views.check_scanner_status, name='check_scanner'),
     path('admin_portal.html', views.dashboard, name='admin_portal'),
@@ -25,8 +25,11 @@ urlpatterns = [
     path('api/get_user_records/', views.get_user_records, name='get_user_records'),
     path('api/ping/', views.api_ping, name='api_ping'),
     path('', views.landing_page, name='landing_page'),
-    path('user_portal.html', views.user_portal, name='user_portal'),
     path('landing.html', views.landing_page, name='landing_html'),
     path('user_portal.html', views.user_portal_view, name='user_portal_html'),
+    # path('', views.landing_page, name='landing_page'),
+    # path('user_portal.html', views.user_portal, name='user_portal'),
+    # path('landing.html', views.landing_page, name='landing_html'),
+    # path('user_portal.html', views.user_portal_view, name='user_portal_html'),
 ]
 

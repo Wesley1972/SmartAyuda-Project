@@ -29,13 +29,22 @@ def assign_supply(request):
             return JsonResponse({'status': 'error', 'message': 'Missing card UID.'}, status=400)
 
         try:
+            # card = RFIDCard.objects.get(uid=uid)
+            # owner = get_valid_owner(card)
+            # denied_admin_from_receiving_supply = block_admin_from_receiving_supply(owner)
+            # if not owner:
+            #     return JsonResponse({'status': 'error', 'message': 'Card not linked to a user.'}, status=400)
+            #
+            #
+            # if denied_admin_from_receiving_supply:
+            #     return denied_admin_from_receiving_supply
+
             card = RFIDCard.objects.get(uid=uid)
             owner = get_valid_owner(card)
-            denied_admin_from_receiving_supply = block_admin_from_receiving_supply(owner)
             if not owner:
                 return JsonResponse({'status': 'error', 'message': 'Card not linked to a user.'}, status=400)
 
-
+            denied_admin_from_receiving_supply = block_admin_from_receiving_supply(owner)
             if denied_admin_from_receiving_supply:
                 return denied_admin_from_receiving_supply
 
@@ -372,6 +381,6 @@ def index_view(request):
 def landing_page(request):
     return render(request, 'landing.html')
 
-def user_portal(request):
-    return render(request, 'user_portal.html')
+# def user_portal(request):
+#     return render(request, 'user_portal.html')
 # // ------------------------------------------------------------------------------------------------------------------------------------------------------------
