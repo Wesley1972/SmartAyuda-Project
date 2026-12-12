@@ -454,6 +454,11 @@
             document.getElementById('admin-name-display').innerText = 'Admin: ' + loggedInAdmin;
         }
 
+        function syncAssignMode(isActive) {
+            fetch(`/api/check_scanner/?assign_mode=${isActive ? 1 : 0}&sync_only=1`)
+                .catch(error => console.error('Error syncing assign mode:', error));
+        }
+
         // Helper function to turn the Assign Supply button back to normal gray
         function clearAssignSupplyBtn() {
             const assignBtn = document.getElementById('assign-supply-btn');
@@ -463,6 +468,7 @@
                 assignBtn.style.color = '';
                 assignBtn.style.borderColor = '';
             }
+            syncAssignMode(false);
         }
 
         let audioCtx = null;
@@ -521,8 +527,8 @@
             const editBtn = document.getElementById('edit-btn');
             const assignBtn = document.getElementById('assign-supply-btn');
 
-            // Turn the Assign Supply button green
             assignBtn.classList.add('active-assign');
+            syncAssignMode(true);
 
             // Update scanner banner to prompt for card tap
             banner.className = 'scanner-banner';
@@ -699,7 +705,10 @@
 
         // --- 1. LIVE POLLING LOGIC ---
         function pollScanner() {
-            fetch('/api/check_scanner/')
+            const assignBtn = document.getElementById('assign-supply-btn');
+            const isAssignMode = assignBtn && assignBtn.classList.contains('active-assign') ? 1 : 0;
+
+            fetch(`/api/check_scanner/?assign_mode=${isAssignMode}`)
                 .then(response => response.json())
                 .then(data => {
                     if (data.status === 'success') {

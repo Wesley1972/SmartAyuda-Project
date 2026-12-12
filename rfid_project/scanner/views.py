@@ -7,6 +7,7 @@ from .models import User, RFIDCard, AdminSetReliefLog, AidClaim
 from django.http import HttpResponse
 
 LATEST_SCAN = None
+IS_ASSIGN_MODE = False
 
 def get_valid_owner(card):
     if not card.owner_id:
@@ -28,11 +29,6 @@ def assign_supply(request):
             return JsonResponse({'status': 'error', 'message': 'Missing card UID.'}, status=400)
 
         try:
-
-
-
-
-
             card = RFIDCard.objects.get(uid=uid)
             owner = get_valid_owner(card)
             denied_admin_from_receiving_supply = block_admin_from_receiving_supply(owner)
@@ -176,21 +172,58 @@ def record_scan(request):
 
         if scanned_uid:
             card, created = RFIDCard.objects.get_or_create(uid=scanned_uid)
+            owner = get_valid_owner(card)
 
-            if card.owner:
-                owner = get_valid_owner(card)
-                if owner:
-                    LATEST_SCAN = {'uid': card.uid, 'is_linked': True, 'name': owner.full_name, 'role': owner.role}
-            else:
-                LATEST_SCAN = {'uid': card.uid, 'is_linked': False, 'name': None}
-            return JsonResponse({'status': 'success', 'message': f'Scan received: {scanned_uid}'})
+            if owner:
+                LATEST_SCAN = {'uid': card.uid, 'is_linked': True, 'name': owner.full_name, 'role': owner.role}
+# // ------------------------------------------------------------------------------------------------------------------------------------------------------------
+#                 if IS_ASSIGN_MODE:
+#                     latest_supply = AdminSetReliefLog.objects.order_by('-timestamp').first()
+
+                if IS_ASSIGN_MODE:
+                    denied_admin = block_admin_from_receiving_supply(owner)
+                    if denied_admin:
+                        return denied_admin
+
+                    latest_supply = AdminSetReliefLog.objects.order_by('-timestamp').first()
+# // ------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+                    if latest_supply:
+                        already_claimed = (
+                            latest_supply.users.filter(id=owner.id).exists()
+                            or AidClaim.objects.filter(relief_log=latest_supply, user=owner).exists()
+                        )
+                        if already_claimed:
+                            return JsonResponse({
+                                'status': 'duplicate',
+                                'is_linked': True,
+                                'name': owner.full_name,
+                                'message': f'{owner.full_name} has already received this supply!'
+                            }, status=409)
+                return JsonResponse({
+                    'status': 'success',
+                    'is_linked': True,
+                    'name': owner.full_name,
+                    'message': f'Scan received: {scanned_uid}'
+                })
+            LATEST_SCAN = {'uid': card.uid, 'is_linked': False, 'name': None}
+            return JsonResponse({
+                'status': 'success',
+                'is_linked': False,
+                'name': 'Unregistered',
+                'message': f'Scan received: {scanned_uid}'
+            })
     return JsonResponse({'status': 'error'}, status=400)
 
 def api_ping(request):
     return HttpResponse("ok", content_type="text/plain")
 
 def check_scanner_status(request):
-    global LATEST_SCAN
+    global LATEST_SCAN, IS_ASSIGN_MODE
+    IS_ASSIGN_MODE = (request.GET.get('assign_mode') == '1')
+    if request.GET.get('sync_only') == '1':
+        return JsonResponse({'status': 'synced', 'assign_mode': IS_ASSIGN_MODE})
+
     if LATEST_SCAN:
         data_to_send = LATEST_SCAN
         LATEST_SCAN = None
